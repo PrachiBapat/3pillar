@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anamorphosis2</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- swamiho - Prachi -->
+    <!-- I want to have a static cube. The text is wrapped around the inside of the cube. 
+    It appears that a projector is put within the cube, and when the projector moves, the text distorts. -->
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #111;
+  color: white;
+  overflow-x: hidden;
+}
+
+
+#landingCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+}
+
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 10;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 15px 0;
+  text-align: center;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: color 0.3s;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 12px;
+}
+
+nav ul li a:hover {
+  color: #4065C5;
+}
+
+
+section {
+  width: 100%;
+  min-height: 100vh;
+  margin-left: 60px;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #222;
+  flex-direction: column;
+  text-align: center;
+}
+
+
+#landing {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  text-align: center;
+}
+
+#landing h1 {
+  font-size: 60px;
+  letter-spacing: 6px;
+}
+
+#landing p {
+  opacity: 0.7;
+}
+
+
+.section-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  max-width: 1000px;
+  flex-wrap: wrap;
+}
+
+.section-content img {
+  max-width: 45%;
+  margin: 20px;
+  border-radius: 10px;
+}
+
+.section-content .text {
+  max-width: 45%;
+  margin: 20px;
+  text-align: left;
+}
+
+
+#section1 { background: #1a1a1a; }
+#section2 { background: #222222; }
+#section3 { background: #2a2a2a; }
+#section4 { background: #333333; }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <ul>
+    <li><a href="#landing">Home</a></li>
+    <li><a href="#section1">Page 1</a></li>
+    <li><a href="#section2">Page 2</a></li>
+    <li><a href="#section3">Page 3</a></li>
+    <li><a href="#section4">Page 4</a></li>
+  </ul>
+</nav>
+
+
+<section id="landing">
+  <h1>ANAMORPHOSIS</h1>
+  <p>Distortion that resolves from a specific viewpoint</p>
+  <canvas id="landingCanvas"></canvas>
+</section>
+
+
+<section id="section1">
+  <div class="section-content">
+    <div class="text">
+      <h2>Page 1</h2>
+      <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has 
+        been the industry's standard dummy text ever since the 1500s, when an unknown printer took 
+        a galley of type and scrambled it to make a type specimen book. It has survived not 
+        only five centuries, but also the leap into electronic typesetting, remaining essentially 
+        unchanged. It was popularised in the 1960s with the release of Letraset 
+        sheets containing Lorem Ipsum passages, and more recently with desktop publishing 
+        software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+    </div>
+    <img src="https://via.placeholder.com/400x250" alt="Example Image 1">
+  </div>
+</section>
+
+<section id="section2">
+  <div class="section-content">
+    <div class="text">
+      <h2>Page 2</h2>
+      <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has 
+        been the industry's standard dummy text ever since the 1500s, when an unknown printer took a 
+        galley of type and scrambled it to make a type specimen book. It has survived not 
+        only five centuries, but also the leap into electronic typesetting, remaining essentially 
+        unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum 
+        passages, and more recently with desktop publishing software like Aldus PageMaker including versions 
+        of Lorem Ipsum.</p>
+    </div>
+    <img src="https://via.placeholder.com/400x250" alt="Example Image 2">
+  </div>
+</section>
+
+<section id="section3">
+  <div class="section-content">
+    <div class="text">
+      <h2>Page 3</h2>
+      <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the 
+        industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type 
+        and scrambled it to make a type specimen book. It has survived not only five centuries, but also 
+        the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 
+        1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently 
+        with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+    </div>
+    <img src="https://via.placeholder.com/400x250" alt="Example Image 3">
+  </div>
+</section>
+
+<section id="section4">
+  <div class="section-content">
+    <div class="text">
+      <h2>Page 4</h2>
+      <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the 
+        industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type 
+        and scrambled it to make a type specimen book. It has survived not only five centuries, but also 
+        the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 
+        1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with 
+        desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+    </div>
+    <img src="https://via.placeholder.com/400x250" alt="Example Image 4">
+  </div>
+</section>
+
+<footer style="margin-left:60px; text-align:center; padding:20px; background:#111; opacity:0.7;">
+  &copy; @Prachi
+</footer>
+
+<!-- Three.js Animation -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script>
+// Scene setup
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.set(0,4,12);
+
+const canvas = document.getElementById('landingCanvas');
+const renderer = new THREE.WebGLRenderer({antialias:true, canvas: canvas});
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+// Lights
+scene.add(new THREE.AmbientLight(0x404040));
+const light = new THREE.DirectionalLight(0xffffff,1);
+light.position.set(10,20,10);
+scene.add(light);
+
+// Grid
+const grid = new THREE.GridHelper(80,80,0xffffff,0xffffff);
+grid.material.opacity = 0.08;
+grid.material.transparent = true;
+grid.position.y = -0.01;
+scene.add(grid);
+
+// Pillars
+const pillars = [];
+const material = new THREE.MeshStandardMaterial({color:0xffffff});
+for(let i=0;i<40;i++){
+  let height = Math.random()*4 + 1;
+  let geo = new THREE.BoxGeometry(.5,height,.5);
+  let mesh = new THREE.Mesh(geo,material);
+  mesh.position.x = (Math.random()-0.5)*14;
+  mesh.position.z = (Math.random()-0.5)*10;
+  mesh.position.y = height/2;
+  scene.add(mesh);
+  pillars.push(mesh);
+}
+
+// Mouse movement
+let mouseX = 0;
+let mouseY = 0;
+document.addEventListener("mousemove", e => {
+  mouseX = (e.clientX/window.innerWidth) - 0.5;
+  mouseY = (e.clientY/window.innerHeight) - 0.5;
+});
+
+// Animation loop control
+let isAnimating = false;
+function animate() {
+  requestAnimationFrame(animate);
+  if(!isAnimating) return;
+
+  camera.position.x = mouseX * 6;
+  camera.position.y = 4 + mouseY * 3;
+  camera.lookAt(scene.position);
+
+  pillars.forEach((p,i)=>{
+    p.scale.y = 1 + Math.abs(Math.sin(Date.now()*0.001+i)) * mouseY * 2;
+    p.rotation.y += 0.002;
+  });
+
+  renderer.render(scene,camera);
+}
+animate();
+
+// IntersectionObserver to start/stop animation and show/hide canvas
+const landing = document.getElementById('landing');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      isAnimating = true;
+      canvas.style.display = 'block';
+    } else {
+      isAnimating = false;
+      canvas.style.display = 'none';
+    }
+  });
+},{threshold:0.5});
+observer.observe(landing);
+
+// Resize
+window.addEventListener("resize", ()=>{
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+
+// Smooth scrolling for nav links + stop animation & hide canvas immediately if leaving landing
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', function(e){
+    e.preventDefault();
+    const targetId = this.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+
+    if(targetId !== 'landing'){
+      isAnimating = false;
+      canvas.style.display = 'none';
+    }
+
+    const offset = 0; 
+    const bodyRect = document.body.getBoundingClientRect().top;
+    const elemRect = target.getBoundingClientRect().top;
+    const scrollPos = elemRect - bodyRect - offset;
+    window.scrollTo({top: scrollPos, behavior: 'smooth'});
+  });
+});
+</script>
+</body>
+</html>
